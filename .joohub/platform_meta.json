@@ -1,0 +1,8 @@
+{
+  "pluginId": "html_css_js",
+  "category": "web",
+  "techName": "HTML / CSS / JS",
+  "language": "JavaScript",
+  "packageEcosystem": "npm",
+  "templateId": "starter"
+}

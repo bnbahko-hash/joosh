@@ -1,0 +1,29 @@
+name: JOOhub Web Static Builder
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build_web:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate HTML & Package Bundle
+        run: |
+          mkdir -p dist_bundle
+          cp -r * dist_bundle/ 2>/dev/null || true
+          rm -rf dist_bundle/.git dist_bundle/.github dist_bundle/dist_bundle
+
+      - name: Upload Web Bundle Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: joohub-web-bundle
+          path: dist_bundle/
+          retention-days: 30

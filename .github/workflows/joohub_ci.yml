@@ -1,0 +1,9 @@
+name: Static Web Verify
+on: [push, workflow_dispatch]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify index.html exists
+        run: test -f index.html
